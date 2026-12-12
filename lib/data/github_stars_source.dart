@@ -8,35 +8,33 @@ typedef GitHubStarsFetcher = Future<String> Function(Uri url);
 /// Receives non-fatal warnings while loading the stars.
 typedef GitHubStarsWarning = void Function(String message);
 
-/// Creates the HTTP client used to reach the GitHub API.
-///
-/// Injected so the composition root and tests control the transport; the
-/// resource is created and closed by [GitHubStarsSource.load].
-typedef HttpClientFactory = HttpClient Function();
-
 /// Loads the GitHub star counts used by the community section.
 ///
 /// The call happens at build time so the static site ships no JavaScript for
 /// it. A failed or rate-limited request only logs a warning and returns an
 /// empty map; the repository then keeps the values baked into the content
 /// assets.
+///
+/// The [client] is a required dependency: the composition root creates it and
+/// closes it, and this source neither creates nor closes it. When [fetch] is
+/// supplied the client is not used.
 final class GitHubStarsSource {
   GitHubStarsSource({
+    required this.client,
     this.reposUrl = 'https://api.github.com/orgs/CodandoTV/repos?per_page=100&type=public',
     GitHubStarsFetcher? fetch,
     GitHubStarsWarning? warn,
-    HttpClientFactory? createClient,
     this.timeout = const Duration(seconds: 15),
     bool? skip,
   }) : _fetch = fetch,
        _warn = warn ?? GitHubStarsSource._defaultWarning,
-       _createClient = createClient ?? HttpClient.new,
        skip = skip ?? Platform.environment['SITE_SKIP_GITHUB_STARS'] == '1';
 
+  /// HTTP transport owned by the caller.
+  final HttpClient client;
   final String reposUrl;
   final GitHubStarsFetcher? _fetch;
   final GitHubStarsWarning _warn;
-  final HttpClientFactory _createClient;
   final Duration timeout;
 
   /// When true, [load] returns an empty map without touching the network.
@@ -49,14 +47,9 @@ final class GitHubStarsSource {
     }
 
     try {
-      final client = _fetch == null ? _createClient() : null;
-      try {
-        final fetch = _fetch ?? (Uri url) => _fetchText(client!, url);
-        final source = await fetch(Uri.parse(reposUrl)).timeout(timeout);
-        return _parse(source);
-      } finally {
-        client?.close(force: true);
-      }
+      final fetch = _fetch ?? (Uri url) => _fetchText(client, url);
+      final source = await fetch(Uri.parse(reposUrl)).timeout(timeout);
+      return _parse(source);
     } catch (error) {
       _warn('Could not load GitHub stars from $reposUrl: $error');
       return const {};

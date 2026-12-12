@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' as io;
 
 import 'package:codando_tv_site/data/github_stars_source.dart';
 import 'package:codando_tv_site/data/json_site_content_data_source.dart';
@@ -7,9 +8,12 @@ import 'package:test/test.dart';
 
 void main() {
   test('applies GitHub stars to every locale and the total stat', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final repository = await SiteContentRepositoryImpl.load(
       content: const JsonSiteContentDataSource(),
       stars: GitHubStarsSource(
+        client: client,
         warn: (_) {},
         fetch: (_) async => jsonEncode([
           {'name': 'CraftD', 'stargazers_count': 100},
@@ -34,9 +38,12 @@ void main() {
   });
 
   test('keeps the baked-in counts when the star fetch fails', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final repository = await SiteContentRepositoryImpl.load(
       content: const JsonSiteContentDataSource(),
       stars: GitHubStarsSource(
+        client: client,
         warn: (_) {},
         fetch: (_) async => throw Exception('offline'),
       ),
@@ -50,9 +57,11 @@ void main() {
   });
 
   test('finds the alternate locale and rejects an unknown one', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final repository = await SiteContentRepositoryImpl.load(
       content: const JsonSiteContentDataSource(),
-      stars: GitHubStarsSource(skip: true, warn: (_) {}),
+      stars: GitHubStarsSource(client: client, skip: true, warn: (_) {}),
     );
 
     expect(repository.contentFor('en').lang, 'en');

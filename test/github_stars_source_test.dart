@@ -6,8 +6,11 @@ import 'package:test/test.dart';
 
 void main() {
   test('parses repository names and star counts', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final warnings = <String>[];
     final source = GitHubStarsSource(
+      client: client,
       skip: false,
       warn: warnings.add,
       fetch: (_) async => jsonEncode([
@@ -22,8 +25,11 @@ void main() {
   });
 
   test('returns an empty map when the request fails', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final warnings = <String>[];
     final source = GitHubStarsSource(
+      client: client,
       skip: false,
       warn: warnings.add,
       fetch: (_) async => throw io.HttpException('no network'),
@@ -34,8 +40,11 @@ void main() {
   });
 
   test('rejects a response that is not a JSON array', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final warnings = <String>[];
     final source = GitHubStarsSource(
+      client: client,
       skip: false,
       warn: warnings.add,
       fetch: (_) async => '{"message":"rate limited"}',
@@ -46,8 +55,11 @@ void main() {
   });
 
   test('skips the fetch when the environment flag is set', () async {
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     var called = false;
     final source = GitHubStarsSource(
+      client: client,
       skip: true,
       warn: (_) {},
       fetch: (_) async {
@@ -60,37 +72,32 @@ void main() {
     expect(called, isFalse);
   });
 
-  test('creates the HTTP client through the injected factory', () async {
-    var created = 0;
-    final warnings = <String>[];
-    final source = GitHubStarsSource(
-      reposUrl: 'http://127.0.0.1:1/repos',
-      skip: false,
-      warn: warnings.add,
-      createClient: () {
-        created += 1;
-        return io.HttpClient();
-      },
-    );
+  test('reads through the injected HTTP client', () async {
+    final server = await io.HttpServer.bind(io.InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    var userAgent = '';
+    server.listen((request) {
+      userAgent = request.headers.value(io.HttpHeaders.userAgentHeader) ?? '';
+      request.response
+        ..headers.contentType = io.ContentType.json
+        ..write(
+          jsonEncode([
+            {'name': 'CraftD', 'stargazers_count': 7},
+          ]),
+        )
+        ..close();
+    });
 
-    expect(await source.load(), isEmpty);
-    expect(created, 1);
-    expect(warnings.single, contains('Could not load GitHub stars'));
-  });
-
-  test('does not create an HTTP client when a fetcher is injected', () async {
-    var created = 0;
+    final client = io.HttpClient();
+    addTearDown(() => client.close(force: true));
     final source = GitHubStarsSource(
+      client: client,
+      reposUrl: 'http://${server.address.host}:${server.port}/repos',
       skip: false,
       warn: (_) {},
-      createClient: () {
-        created += 1;
-        return io.HttpClient();
-      },
-      fetch: (_) async => '[]',
     );
 
-    expect(await source.load(), isEmpty);
-    expect(created, 0);
+    expect(await source.load(), {'CraftD': 7});
+    expect(userAgent, 'codandotv-site');
   });
 }
