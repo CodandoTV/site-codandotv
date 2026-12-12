@@ -280,8 +280,8 @@ Ordem da página: header fixo → hero `#home` → canal `#canal` → creators `
 ## 11. Deploy
 
 - Workflow `.github/workflows/deploy-site.yml`: push em `main`, PR (só build) e manual.
-- Etapas: `dart pub get` → Jaspr CLI → format → analyze → test → Eagle Eye → `node --check` →
-  `jaspr build` → `check_i18n` → normaliza sitemap → grava CNAME → remove
+- Etapas: `dart pub get` → Jaspr CLI → format → analyze → test → Eagle Eye → `node --check` +
+  `node --test` → `jaspr build` → `check_i18n` → normaliza sitemap → grava CNAME → remove
   `packages`/`.dart_tool`/`.build.manifest` → upload → deploy.
 - Pages precisa estar em **GitHub Actions**:
   `gh api -X PUT repos/CodandoTV/site-codandotv/pages -f build_type=workflow`.

@@ -57,8 +57,10 @@ jobs:
           dart pub get --directory tool/eagle_eye
           dart run --packages=tool/eagle_eye/.dart_tool/package_config.json tool/eagle_eye/bin/run.dart
 
-      - name: Check locale script syntax
-        run: node --check web/locale.js
+      - name: Check locale script
+        run: |
+          node --check web/locale.js
+          node --test tool/locale_js_test.mjs
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

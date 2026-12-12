@@ -92,7 +92,7 @@ Use package imports (`package:codando_tv_site/...`) everywhere; `analysis_option
 ## Deployment
 
 - `.github/workflows/deploy-site.yml` runs format, analyze, test, Eagle Eye, the locale-script
-  syntax check, `jaspr build`, the i18n check, sitemap normalization, the CNAME pin, and deploys
+  checks, `jaspr build`, the i18n check, sitemap normalization, the CNAME pin, and deploys
   `build/jaspr` with GitHub Pages Actions.
 - The Pages source must be **GitHub Actions**, not a branch:
   `gh api -X PUT repos/CodandoTV/site-codandotv/pages -f build_type=workflow`.
