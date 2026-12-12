@@ -285,9 +285,10 @@ Ordem da página: header fixo → hero `#home` → canal `#canal` → creators `
   `packages`/`.dart_tool`/`.build.manifest` → upload → deploy.
 - Pages precisa estar em **GitHub Actions**:
   `gh api -X PUT repos/CodandoTV/site-codandotv/pages -f build_type=workflow`.
-- Cloudflare: o CNAME aponta para GitHub Pages. A ofuscação de email pode reescrever os `mailto:`;
-  se o CTA parar de funcionar, desative Email Address Obfuscation no painel. Não reintroduza o
-  esquema `onclick="window.location...` da versão antiga.
+- Cloudflare: o CNAME aponta para GitHub Pages. A ofuscação de email reescreve os `mailto:` do
+  footer e do card de mentoria, então desativar Email Address Obfuscation no painel é etapa
+  obrigatória do cutover, não um fallback. Não reintroduza o esquema
+  `onclick="window.location...` da versão antiga.
 - Depois do deploy, limpe o cache da Cloudflare se o HTML antigo persistir.
 
 ## 12. Troubleshooting

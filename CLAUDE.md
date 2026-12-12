@@ -98,8 +98,10 @@ Use package imports (`package:codando_tv_site/...`) everywhere; `analysis_option
   `gh api -X PUT repos/CodandoTV/site-codandotv/pages -f build_type=workflow`.
 - `web/CNAME` pins `codandotv.com`; `web/robots.txt` points at
   `https://codandotv.com/sitemap.xml`.
-- Cloudflare may obfuscate the `mailto:` CTAs. If a link stops working, disable Email Address
-  Obfuscation in the Cloudflare dashboard rather than adding client-side JavaScript.
+- Cloudflare Email Address Obfuscation rewrites the `mailto:` CTAs in the footer and the mentorship
+  card. Disabling it is a required cutover step, not a fallback: turn it off in the Cloudflare
+  dashboard for `codandotv.com` before the site goes live, rather than adding client-side
+  JavaScript.
 
 ## Full Reference
 
