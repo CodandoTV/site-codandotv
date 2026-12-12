@@ -5,6 +5,7 @@ import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
 import 'package:codando_tv_site/ui/components/section_heading.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// "Outras Iniciativas": community, articles, podcast and the KMP course.
 class InitiativesSection extends StatelessComponent {
@@ -76,7 +77,7 @@ class InitiativesSection extends StatelessComponent {
   );
 
   Component _media(Initiative item, int index) {
-    final prefix = page.assetPrefix;
+    const prefix = SitePaths.rootAssetPrefix;
     final altAttributes = i18n('initiatives.items.$index.media.alt', attribute: 'title');
     final alt = item.media.alt;
 

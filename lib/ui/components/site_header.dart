@@ -2,9 +2,9 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
 import 'package:codando_tv_site/domain/models/site_catalog.dart';
-import 'package:codando_tv_site/domain/site_paths.dart';
 import 'package:codando_tv_site/ui/components/brand.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// Fixed masthead: wordmark and the anchor navigation.
 class SiteHeader extends StatelessComponent {

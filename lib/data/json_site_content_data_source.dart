@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/domain/models/site_links.dart';
-import 'package:codando_tv_site/domain/site_paths.dart';
 
 /// Reads the localized content assets from [contentDirectory].
 ///
@@ -64,15 +63,9 @@ final class JsonSiteContentDataSource {
     _ensureMatchingIds(contents);
     _ensureUniqueLocales(contents);
 
-    final canonicalUrl = SitePaths.canonicalUrl(links.siteUrl);
     return SiteCatalog(
       contents: List.unmodifiable(contents),
-      page: SitePage(
-        content: contents.first,
-        route: SitePaths.rootRoute,
-        canonicalUrl: canonicalUrl,
-        assetPrefix: SitePaths.rootAssetPrefix,
-      ),
+      page: SitePage(content: contents.first),
     );
   }
 

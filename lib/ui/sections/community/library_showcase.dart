@@ -4,6 +4,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// Style rules for the CSS-only library tabs.
 ///
@@ -44,7 +45,7 @@ class LibraryShowcase extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final content = page.content;
-    final prefix = page.assetPrefix;
+    const prefix = SitePaths.rootAssetPrefix;
 
     return fieldset(classes: 'libs-wrapper', [
       legend(

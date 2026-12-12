@@ -5,6 +5,7 @@ import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
 import 'package:codando_tv_site/ui/components/section_heading.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// CodandoCreators grid plus the one-on-one mentorship card.
 class CreatorsSection extends StatelessComponent {
@@ -16,7 +17,7 @@ class CreatorsSection extends StatelessComponent {
   Component build(BuildContext context) {
     final content = page.content;
     final creators = content.creators;
-    final prefix = page.assetPrefix;
+    const prefix = SitePaths.rootAssetPrefix;
 
     return section(id: 'creators', classes: 'odd-section', [
       SectionHeading(

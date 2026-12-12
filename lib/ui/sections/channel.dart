@@ -4,6 +4,7 @@ import 'package:jaspr/jaspr.dart';
 import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
 import 'package:codando_tv_site/ui/components/section_heading.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// "Sobre o canal": three paragraphs beside the channel introduction video.
 class ChannelSection extends StatelessComponent {
@@ -39,7 +40,7 @@ class ChannelSection extends StatelessComponent {
             muted: true,
             preload: Preload.metadata,
             attributes: i18n('channel.videoAlt', attribute: 'aria-label'),
-            [source(src: '${page.assetPrefix}${channel.videoSrc}', type: 'video/mp4')],
+            [source(src: '${SitePaths.rootAssetPrefix}${channel.videoSrc}', type: 'video/mp4')],
           ),
         ]),
       ]),

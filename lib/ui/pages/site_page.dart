@@ -11,6 +11,7 @@ import 'package:codando_tv_site/ui/sections/community/community_section.dart';
 import 'package:codando_tv_site/ui/sections/creators.dart';
 import 'package:codando_tv_site/ui/sections/hero.dart';
 import 'package:codando_tv_site/ui/sections/initiatives.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// Renders the single localized page: head, masthead, sections and footer.
 ///
@@ -46,7 +47,7 @@ class SitePageView extends StatelessComponent {
         attributes: const {'type': 'application/json'},
         content: englishJson.replaceAll('<', '\\u003c'),
       ),
-      script(src: '${page.assetPrefix}locale.js', defer: true),
+      script(src: '${SitePaths.rootAssetPrefix}locale.js', defer: true),
     ]);
   }
 }

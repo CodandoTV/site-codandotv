@@ -1,4 +1,4 @@
-import 'package:codando_tv_site/domain/site_paths.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 import 'package:test/test.dart';
 
 void main() {

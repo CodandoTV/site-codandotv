@@ -1,29 +1,16 @@
 import 'package:codando_tv_site/domain/models/site_content.dart';
 
-/// A localized page rendered at a concrete route.
+/// A localized page served by the site.
 ///
 /// The site is a single page: the default locale is pre-rendered at `/` and the
-/// other locale is applied on the client. [assetPrefix] keeps every asset link
-/// page-relative so the site can also be served from a sub-directory.
+/// other locale is applied on the client. Route, asset prefix and canonical URL
+/// are presentation concerns and live in `lib/ui/site_paths.dart`.
 class SitePage {
-  const SitePage({
-    required this.content,
-    required this.route,
-    required this.canonicalUrl,
-    required this.assetPrefix,
-  });
+  const SitePage({required this.content});
 
   final SiteContent content;
-  final String route;
-  final String canonicalUrl;
-  final String assetPrefix;
 
-  SitePage withContent(SiteContent content) => SitePage(
-    content: content,
-    route: route,
-    canonicalUrl: canonicalUrl,
-    assetPrefix: assetPrefix,
-  );
+  SitePage withContent(SiteContent content) => SitePage(content: content);
 }
 
 /// The localized copy plus the page served at the site root.

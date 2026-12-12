@@ -6,6 +6,7 @@ import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/ui/components/brand.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
 import 'package:codando_tv_site/ui/components/social_icon.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// Full-height hero with the background video and the channel CTA.
 class HeroSection extends StatelessComponent {
@@ -16,7 +17,7 @@ class HeroSection extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final content = page.content;
-    final prefix = page.assetPrefix;
+    const prefix = SitePaths.rootAssetPrefix;
 
     return section(id: 'home', [
       video(

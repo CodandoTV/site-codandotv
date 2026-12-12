@@ -15,9 +15,6 @@ void main() {
     expect(catalog.contents.last.lang, 'en');
 
     expect(catalog.page.content.lang, 'pt-BR');
-    expect(catalog.page.route, '/');
-    expect(catalog.page.assetPrefix, './');
-    expect(catalog.page.canonicalUrl, 'https://codandotv.com/');
     expect(catalog.page.content.links.siteUrl, 'https://codandotv.com/');
   });
 

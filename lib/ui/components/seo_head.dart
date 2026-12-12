@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 import 'package:codando_tv_site/domain/models/site_catalog.dart';
+import 'package:codando_tv_site/ui/site_paths.dart';
 
 /// Bump this when the favicon artwork changes: browsers cache tab icons
 /// aggressively, even across a redeploy.
@@ -20,7 +21,8 @@ class SeoHead extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     final content = page.content;
-    final prefix = page.assetPrefix;
+    const prefix = SitePaths.rootAssetPrefix;
+    final canonicalUrl = SitePaths.canonicalUrl(content.links.siteUrl);
 
     return Document.head(
       title: content.title,
@@ -43,10 +45,10 @@ class SeoHead extends StatelessComponent {
           href: '${prefix}fonts/jetbrains-mono-latin.woff2',
           attributes: const {'as': 'font', 'type': 'font/woff2', 'crossorigin': 'anonymous'},
         ),
-        link(rel: 'canonical', href: page.canonicalUrl),
+        link(rel: 'canonical', href: canonicalUrl),
         meta(content: content.title, attributes: const {'property': 'og:title'}),
         meta(content: content.description, attributes: const {'property': 'og:description'}),
-        meta(content: page.canonicalUrl, attributes: const {'property': 'og:url'}),
+        meta(content: canonicalUrl, attributes: const {'property': 'og:url'}),
         meta(content: 'website', attributes: const {'property': 'og:type'}),
         meta(content: content.siteTitle, attributes: const {'property': 'og:site_name'}),
         meta(content: content.ogLocale, attributes: const {'property': 'og:locale'}),
