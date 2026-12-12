@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' as io;
 
 import 'package:codando_tv_site/data/github_stars_source.dart';
 import 'package:test/test.dart';
@@ -25,7 +26,7 @@ void main() {
     final source = GitHubStarsSource(
       skip: false,
       warn: warnings.add,
-      fetch: (_) async => throw const HttpException('no network'),
+      fetch: (_) async => throw io.HttpException('no network'),
     );
 
     expect(await source.load(), isEmpty);
@@ -58,10 +59,38 @@ void main() {
     expect(await source.load(), isEmpty);
     expect(called, isFalse);
   });
-}
 
-class HttpException implements Exception {
-  const HttpException(this.message);
+  test('creates the HTTP client through the injected factory', () async {
+    var created = 0;
+    final warnings = <String>[];
+    final source = GitHubStarsSource(
+      reposUrl: 'http://127.0.0.1:1/repos',
+      skip: false,
+      warn: warnings.add,
+      createClient: () {
+        created += 1;
+        return io.HttpClient();
+      },
+    );
 
-  final String message;
+    expect(await source.load(), isEmpty);
+    expect(created, 1);
+    expect(warnings.single, contains('Could not load GitHub stars'));
+  });
+
+  test('does not create an HTTP client when a fetcher is injected', () async {
+    var created = 0;
+    final source = GitHubStarsSource(
+      skip: false,
+      warn: (_) {},
+      createClient: () {
+        created += 1;
+        return io.HttpClient();
+      },
+      fetch: (_) async => '[]',
+    );
+
+    expect(await source.load(), isEmpty);
+    expect(created, 0);
+  });
 }
