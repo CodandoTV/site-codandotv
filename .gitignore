@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+
+# Dart / Jaspr
+.dart_tool/
+.packages
+build/
+.pub-cache/
+.home/
+.chrome-*/
+
+# Editors
+.idea/
+*.iml
+.vscode/
