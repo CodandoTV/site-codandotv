@@ -5,6 +5,31 @@ import 'package:codando_tv_site/domain/models/site_catalog.dart';
 import 'package:codando_tv_site/domain/models/site_content.dart';
 import 'package:codando_tv_site/ui/components/i18n.dart';
 
+/// Style rules for the CSS-only library tabs.
+///
+/// A radio and its panel cannot be paired without one rule per pair, so the rules are generated from
+/// the same list the markup loops over: adding an entry to `community.libraries[]` needs no stylesheet
+/// edit, and the panel, the checked-label highlight and the focus ring stay in sync with the ids the
+/// showcase renders.
+List<StyleRule> libraryTabStyles(List<Library> libraries) => [
+  for (final library in libraries) ...[
+    StyleRule(
+      selector: Selector('#libs-tab-${library.id}:checked ~ .libs-panels > #libs-panel-${library.id}'),
+      styles: const Styles(raw: {'display': 'grid'}),
+    ),
+    StyleRule(
+      selector: Selector("#libs-tab-${library.id}:checked ~ .libs-tabs label[for='libs-tab-${library.id}']"),
+      styles: const Styles(
+        raw: {'background': 'var(--primary)', 'border-color': 'var(--primary)', 'color': '#fff'},
+      ),
+    ),
+    StyleRule(
+      selector: Selector("#libs-tab-${library.id}:focus-visible ~ .libs-tabs label[for='libs-tab-${library.id}']"),
+      styles: const Styles(raw: {'outline': '2px solid var(--accent)', 'outline-offset': '2px'}),
+    ),
+  ],
+];
+
 /// CSS-only library tabs.
 ///
 /// The radio inputs drive both the active label and the visible panel through

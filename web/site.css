@@ -1230,33 +1230,6 @@ footer {
     display: none;
 }
 
-#libs-tab-craftd:checked ~ .libs-panels > #libs-panel-craftd,
-#libs-tab-popcorn-guineapig:checked ~ .libs-panels > #libs-panel-popcorn-guineapig,
-#libs-tab-eagle-eye:checked ~ .libs-panels > #libs-panel-eagle-eye,
-#libs-tab-jujubasvg:checked ~ .libs-panels > #libs-panel-jujubasvg,
-#libs-tab-netflix:checked ~ .libs-panels > #libs-panel-netflix {
-    display: grid;
-}
-
-#libs-tab-craftd:checked ~ .libs-tabs label[for='libs-tab-craftd'],
-#libs-tab-popcorn-guineapig:checked ~ .libs-tabs label[for='libs-tab-popcorn-guineapig'],
-#libs-tab-eagle-eye:checked ~ .libs-tabs label[for='libs-tab-eagle-eye'],
-#libs-tab-jujubasvg:checked ~ .libs-tabs label[for='libs-tab-jujubasvg'],
-#libs-tab-netflix:checked ~ .libs-tabs label[for='libs-tab-netflix'] {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-}
-
-#libs-tab-craftd:focus-visible ~ .libs-tabs label[for='libs-tab-craftd'],
-#libs-tab-popcorn-guineapig:focus-visible ~ .libs-tabs label[for='libs-tab-popcorn-guineapig'],
-#libs-tab-eagle-eye:focus-visible ~ .libs-tabs label[for='libs-tab-eagle-eye'],
-#libs-tab-jujubasvg:focus-visible ~ .libs-tabs label[for='libs-tab-jujubasvg'],
-#libs-tab-netflix:focus-visible ~ .libs-tabs label[for='libs-tab-netflix'] {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
 .libs-tabs {
     display: flex;
     gap: 8px;

@@ -9,6 +9,7 @@ import 'package:codando_tv_site/domain/models/site_links.dart';
 import 'package:codando_tv_site/domain/repository.dart';
 import 'package:codando_tv_site/main.server.options.dart';
 import 'package:codando_tv_site/ui/pages/site_page.dart';
+import 'package:codando_tv_site/ui/sections/community/library_showcase.dart';
 
 /// Organization structured data shared by the pre-rendered page.
 String _organizationJsonLd(SiteLinks links) => jsonEncode({
@@ -44,6 +45,7 @@ Future<void> main() async {
         'color-scheme': 'dark',
         'author': 'CodandoTV',
       },
+      styles: libraryTabStyles(page.content.community.libraries),
       head: [
         meta(name: 'robots', content: 'index, follow'),
         script(
