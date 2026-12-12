@@ -1116,6 +1116,44 @@ footer {
     background: rgba(255, 255, 255, 0.05);
 }
 
+/* SOCIAL ICONS — artwork in assets/icons, tinted with the link colour */
+.social-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.social-icon--youtube {
+    -webkit-mask-image: url('assets/icons/youtube.svg');
+    mask-image: url('assets/icons/youtube.svg');
+}
+
+.social-icon--whatsapp {
+    -webkit-mask-image: url('assets/icons/whatsapp.svg');
+    mask-image: url('assets/icons/whatsapp.svg');
+}
+
+.social-icon--linkedin {
+    -webkit-mask-image: url('assets/icons/linkedin.svg');
+    mask-image: url('assets/icons/linkedin.svg');
+}
+
+.social-icon--medium {
+    -webkit-mask-image: url('assets/icons/medium.svg');
+    mask-image: url('assets/icons/medium.svg');
+}
+
+.social-icon--github {
+    -webkit-mask-image: url('assets/icons/github.svg');
+    mask-image: url('assets/icons/github.svg');
+}
+
 .footer-bottom {
     border-top: 1px solid var(--border);
     padding-top: 24px;
