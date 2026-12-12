@@ -1488,14 +1488,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .community-github-link {
-    display: inline-block;
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 700;
-    margin-top: -8px;
-}
-
 .stats-grid {
         grid-template-columns: 1fr 1fr;
     }
