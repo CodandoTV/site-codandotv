@@ -1,0 +1,108 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.12.2
+
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'tool/eagle_eye/pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Install Jaspr CLI
+        run: |
+          dart pub global activate jaspr_cli 0.23.5
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test tool/check_i18n.dart
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Test
+        run: dart test
+
+      - name: Check architecture rules
+        run: |
+          dart pub get --directory tool/eagle_eye
+          dart run --packages=tool/eagle_eye/.dart_tool/package_config.json tool/eagle_eye/bin/run.dart
+
+      - name: Check locale script
+        run: |
+          node --check web/locale.js
+          node --test tool/locale_js_test.mjs
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        run: jaspr build --sitemap-domain https://codandotv.com
+
+      - name: Check i18n keys
+        run: dart run tool/check_i18n.dart
+
+      - name: Normalize sitemap URLs
+        # Canonical URLs always end with a slash; the generated sitemap omits it
+        # on every route except the home page.
+        run: perl -pi -e 's#(<loc>[^<]*?)(?<!/)</loc>#$1/</loc>#g' build/jaspr/sitemap.xml
+
+      - name: Pin custom domain
+        # upload-pages-artifact publishes the CNAME that ships inside the
+        # artifact, so write it explicitly instead of relying on jaspr copying
+        # web/ verbatim.
+        run: printf '%s\n' 'codandotv.com' > build/jaspr/CNAME
+
+      - name: Trim build output
+        # Jaspr leaves compiler caches and DDC package assets that the
+        # pre-rendered site never references.
+        run: rm -rf build/jaspr/packages build/jaspr/.dart_tool build/jaspr/.build.manifest
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/jaspr
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

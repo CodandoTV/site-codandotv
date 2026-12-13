@@ -1,0 +1,27 @@
+[
+  {
+    "filePattern": "^lib/domain/.*[.]dart$",
+    "exclusiveDependencies": ["*/domain/*"],
+    "name": "domain-depends-only-on-domain"
+  },
+  {
+    "filePattern": "^lib/data/.*_source[.]dart$",
+    "exclusiveDependencies": ["*/domain/*"],
+    "name": "data-sources-only-domain"
+  },
+  {
+    "filePattern": "^lib/data/(?!.*_source[.]dart$).*[.]dart$",
+    "forbiddenDependencies": ["*/ui/*", "*/di/*"],
+    "name": "data-no-ui-or-di"
+  },
+  {
+    "filePattern": "^lib/ui/.*[.]dart$",
+    "forbiddenDependencies": ["*/data/*", "*/di/*"],
+    "name": "ui-no-data-or-di"
+  },
+  {
+    "filePattern": "^lib/di/.*[.]dart$",
+    "forbiddenDependencies": ["*/ui/*"],
+    "name": "di-no-ui"
+  }
+]

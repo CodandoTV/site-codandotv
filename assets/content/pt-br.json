@@ -1,0 +1,378 @@
+{
+  "isDefault": true,
+  "lang": "pt-BR",
+  "title": "Codando<TV/> — conteúdo e projetos para a comunidade",
+  "description": "Conteúdo técnico, vídeos, podcasts, mentorias e projetos open source para a comunidade dev.",
+  "ogLocale": "pt_BR",
+  "siteTitle": "Codando<TV/>",
+  "brandLead": "Codando",
+  "brandAccent": "<TV/>",
+  "skipLink": "Ir para o conteúdo",
+  "navAriaLabel": "Navegação principal",
+  "socialAriaLabel": "Redes sociais",
+  "homeLabel": "CodandoTV — início",
+  "links": {
+    "siteUrl": "https://codandotv.com/",
+    "email": "codando.tv@gmail.com",
+    "youTubeUrl": "https://www.youtube.com/c/CodandoTV",
+    "youTubeHandleUrl": "https://youtube.com/@codandotv",
+    "gitHubUrl": "https://github.com/CodandoTV",
+    "mediumUrl": "https://medium.com/codandotv/all",
+    "whatsAppUrl": "https://chat.whatsapp.com/BA3c4f1zJifCN9k1c4YaFj",
+    "discordUrl": "https://discord.gg/uRnBmUGTCu",
+    "linkedInUrl": "https://www.linkedin.com/in/rviannaoliveira/"
+  },
+  "nav": [
+    { "id": "canal", "label": "Conheça o Canal" },
+    { "id": "creators", "label": "CodandoCreators" },
+    { "id": "mentoria", "label": "Mentoria" },
+    { "id": "comunidade", "label": "Comunidade" },
+    { "id": "iniciativas", "label": "Iniciativas" }
+  ],
+  "hero": {
+    "badge": "Conteúdo e projetos para a comunidade",
+    "description": "É um espaço para aprender, compartilhar conhecimento e construir projetos com a comunidade através de conteúdo técnico, vídeos de opinião, podcasts, mentorias e open source.",
+    "youTubeLabel": "Conheça nosso canal no YouTube",
+    "youTubeSubtitle": "Inscreva-se no canal"
+  },
+  "channel": {
+    "label": "Sobre o canal",
+    "headingLead": "Conheça o ",
+    "headingAccent": "Canal",
+    "paragraphs": [
+      "O CodandoTV nasceu como um espaço aberto para aprender, compartilhar conhecimento e criar junto com a comunidade. Nunca foi só sobre programação. A ideia sempre foi também trocar experiências sobre tecnologia, carreira e a vivência real de quem trabalha na área.",
+      "Aqui você vai encontrar conteúdo técnico, vídeos de opinião, reacts, podcasts com convidados e mentorias. O canal cresce junto com a comunidade, acompanhando assuntos que geram valor, conversa e aprendizado de verdade.",
+      "Além disso, o CodandoTV também tem projetos open source no GitHub, criados para que mais pessoas possam usar, estudar e contribuir. O objetivo é construir coisas úteis para a comunidade de forma aberta e colaborativa."
+    ],
+    "videoSrc": "assets/videos/conheca_canal.mp4",
+    "videoAlt": "Vídeo de apresentação do canal CodandoTV"
+  },
+  "creators": {
+    "label": "Quem faz acontecer",
+    "headingLead": "Codando",
+    "headingAccent": "Creators",
+    "description": "Conheça as pessoas por trás dos conteúdos e iniciativas do CodandoTV.",
+    "featured": {
+      "name": "Rodrigo Vianna",
+      "nickname": "(Rods)",
+      "role": "Fundador · Engenheiro Mobile",
+      "image": "assets/images/rodrigo.jpg",
+      "url": "https://www.linkedin.com/in/rviannaoliveira/"
+    },
+    "members": [
+      {
+        "name": "Junior Martins",
+        "role": "Engenheiro Mobile",
+        "image": "assets/images/junior.jpg",
+        "url": "https://www.linkedin.com/in/jrmartins/"
+      },
+      {
+        "name": "Gabriel Moro",
+        "role": "Engenheiro Mobile",
+        "image": "assets/images/moro.jpg",
+        "url": "https://gabrielbmoro.dev/"
+      },
+      {
+        "name": "Pedro Alvarez",
+        "role": "Engenheiro Mobile",
+        "image": "assets/images/pedro.jpg",
+        "url": "https://www.linkedin.com/in/pedro-alvarez94/"
+      }
+    ]
+  },
+  "mentoring": {
+    "label": "Mentoria",
+    "headingLead": "Mentoria ",
+    "headingAccent": "individual",
+    "description": "Se você faz parte da comunidade CodandoTV e quer crescer na carreira, evoluir tecnicamente e destravar os próximos passos, a mentoria individual é para você.",
+    "invite": "Me conta seu momento e seu objetivo por e-mail. A conversa é sobre carreira, posicionamento, entrevistas e evolução técnica, com um plano pensado para você.",
+    "cta": "Quero uma mentoria",
+    "emailHint": "Envie sua mensagem para"
+  },
+  "community": {
+    "label": "Iniciativas",
+    "headingLead": "Codando ",
+    "headingAccent": "Comunidade",
+    "description": "Projetos open source, ferramentas e iniciativas criadas para e pela comunidade dev.",
+    "seeOnGitHub": "Ver tudo no GitHub →",
+    "librariesLabel": "Projetos open source",
+    "stats": [
+      {
+        "id": "stars",
+        "value": "⭐ 220+",
+        "label": "Estrelas nos repositórios"
+      },
+      {
+        "id": "openSource",
+        "value": "Open Source",
+        "label": "Aberto para a comunidade"
+      },
+      {
+        "id": "downloads",
+        "value": "↑ 16K+",
+        "label": "Downloads e em uso"
+      },
+      {
+        "id": "contributors",
+        "value": "17",
+        "label": "Contribuidores"
+      }
+    ],
+    "libraries": [
+      {
+        "id": "craftd",
+        "title": "CraftD",
+        "support": ["Android", "iOS", "Flutter", "CMP"],
+        "description": "Um framework para implementar Server-Driven UI de forma rápida e simples em Android, iOS, Flutter e KMP. Permite que as interfaces sejam controladas pelo servidor, tornando as atualizações mais ágeis e sem necessidade de publicar uma nova versão do app.",
+        "media": {
+          "type": "video",
+          "src": "assets/images/libs/CraftD.mp4",
+          "alt": "Demonstração do CraftD"
+        },
+        "repos": [
+          {
+            "name": "CraftD",
+            "stars": 82,
+            "url": "https://github.com/CodandoTV/CraftD"
+          }
+        ]
+      },
+      {
+        "id": "popcorn-guineapig",
+        "title": "Popcorn Guineapig",
+        "support": ["Gradle", "Detekt"],
+        "description": "O Popcorn Gradle Plugin (PopcornGP) valida dependências entre módulos em projetos multi-módulo, enquanto a Popcorn Guineapig Detekt Rule realiza a validação a nível de código-fonte (import). Ambas as ferramentas oferecem um modelo de configuração flexível, permitindo definir e aplicar regras de arquitetura de acordo com as necessidades específicas do seu projeto.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/libs/popcorn-guineapig.png",
+          "alt": "Popcorn Guineapig"
+        },
+        "repos": [
+          {
+            "name": "popcorn-guineapig",
+            "stars": 22,
+            "url": "https://github.com/CodandoTV/popcorn-guineapig"
+          },
+          {
+            "name": "popcorn-guineapig-detekt-rule",
+            "stars": 1,
+            "url": "https://github.com/CodandoTV/popcornguineapig-detekt-rule"
+          }
+        ]
+      },
+      {
+        "id": "eagle-eye",
+        "title": "eagle-eye",
+        "support": ["Dart"],
+        "description": "Uma ferramenta CLI em Dart para enforçar regras de arquitetura em projetos Flutter/Dart. Mantém o código organizado e as dependências sob controle.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/libs/eagle-eye.png",
+          "alt": "eagle-eye"
+        },
+        "repos": [
+          {
+            "name": "eagle-eye",
+            "stars": 9,
+            "url": "https://github.com/CodandoTV/eagle-eye"
+          }
+        ]
+      },
+      {
+        "id": "jujubasvg",
+        "title": "jujubaSVG",
+        "support": ["Android", "Flutter", "CMP"],
+        "description": "Uma biblioteca para manipular arquivos SVG em apps Compose Multiplatform, Android e Flutter, criada pela CodandoTV para facilitar o uso de SVGs dinâmicos no mobile.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/libs/jujubaSVG.png",
+          "alt": "jujubaSVG"
+        },
+        "repos": [
+          {
+            "name": "jujubaSVG",
+            "stars": 19,
+            "url": "https://github.com/CodandoTV/jujubaSVG"
+          }
+        ]
+      },
+      {
+        "id": "netflix",
+        "title": "Netflix",
+        "support": ["Android", "CMP"],
+        "description": "StreamPlayerApp virou dois projetos de estudo para a comunidade, com exemplos de arquitetura moderna e boas práticas em Android nativo e Kotlin Multiplatform.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/libs/Netflix.png",
+          "alt": "Netflix"
+        },
+        "repos": [
+          {
+            "name": "Netflix-Android",
+            "stars": 59,
+            "url": "https://github.com/CodandoTV/Netflix-Android"
+          },
+          {
+            "name": "Netflix-CMP",
+            "stars": 27,
+            "url": "https://github.com/CodandoTV/Netflix-CMP"
+          }
+        ]
+      }
+    ],
+    "videos": {
+      "label": "Para começar",
+      "headingLead": "Vídeos úteis para ",
+      "headingAccent": "começar",
+      "items": [
+        {
+          "title": "Como Entrar em TI: Guia Completo de Carreiras",
+          "description": "16 profissionais explicam cada área: Produto, Cloud, Mobile, IA, DevOps e muito mais.",
+          "embedUrl": "https://www.youtube.com/embed/Biqa9X2LDTo",
+          "categories": ["Carreira"]
+        },
+        {
+          "title": "8 Estágios de Confiabilidade da IA para Devs",
+          "description": "Claude Code, Cursor, agentes e produtividade. Como a confiança no uso de IA evolui na prática.",
+          "embedUrl": "https://www.youtube.com/embed/syEhtDfAbBM",
+          "categories": ["IA"]
+        },
+        {
+          "title": "CraftD: Server Driven UI para Todas as Plataformas",
+          "description": "Telas dinâmicas sem release. A solução open source da comunidade CodandoTV para SDUI multiplataforma.",
+          "embedUrl": "https://www.youtube.com/embed/Co-e1QPD73M",
+          "categories": ["Android", "Flutter", "iOS"]
+        },
+        {
+          "title": "Como Configurar o MCP da Kotzilla na Prática | IA com Contexto Real no Kotlin",
+          "description": "Observabilidade gratuita para open source. Analise comportamento, performance e issues do seu app KMP.",
+          "embedUrl": "https://www.youtube.com/embed/LyXl3EGrVWw",
+          "categories": ["CMP", "Observabilidade", "IA"]
+        },
+        {
+          "title": "Mockito no Flutter: Testes Unitários com Mocks",
+          "description": "Como usar mocks para criar testes unitários mais confiáveis, rápidos e desacoplados no ecossistema Flutter.",
+          "embedUrl": "https://www.youtube.com/embed/uLNIxp5YZ9k",
+          "categories": ["Flutter", "Testes"]
+        },
+        {
+          "title": "O Que é Kotlin Multiplatform em 10 Minutos",
+          "description": "Compartilhe código entre Android, iOS e Web. Entenda como o KMP funciona e como começar a usar nos seus projetos.",
+          "embedUrl": "https://www.youtube.com/embed/Hf7DV8asMT8",
+          "categories": ["Kotlin"]
+        }
+      ]
+    }
+  },
+  "initiatives": {
+    "label": "Outras formas de se conectar",
+    "headingLead": "Outras ",
+    "headingAccent": "Iniciativas",
+    "description": "Além do YouTube, a comunidade vive em vários lugares. Escolha o canal que faz mais sentido pra você.",
+    "items": [
+      {
+        "id": "community",
+        "tag": "Comunidade",
+        "name": "WhatsApp & Discord",
+        "description": "Grupo ativo com devs, vagas, dicas e discussões diárias sobre tech e carreira.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/comunidade.png",
+          "alt": "Comunidade CodandoTV"
+        },
+        "actions": [
+          {
+            "label": "Participe no WhatsApp",
+            "url": "https://chat.whatsapp.com/BA3c4f1zJifCN9k1c4YaFj",
+            "variant": "whatsapp"
+          },
+          {
+            "label": "Participe no Discord",
+            "url": "https://discord.gg/uRnBmUGTCu",
+            "variant": "discord"
+          }
+        ]
+      },
+      {
+        "id": "articles",
+        "tag": "Artigos",
+        "name": "Medium",
+        "description": "Textos técnicos, opiniões e análises aprofundadas sobre o mundo dev.",
+        "media": {
+          "type": "image",
+          "src": "assets/images/artigos.png",
+          "alt": "Artigos no Medium"
+        },
+        "actions": [
+          {
+            "label": "Ler no Medium",
+            "url": "https://medium.com/codandotv/all",
+            "variant": "medium"
+          }
+        ]
+      },
+      {
+        "id": "podcast",
+        "tag": "Podcast",
+        "name": "Spotify",
+        "description": "Episódios com convidados, histórias de carreira e papos sobre tecnologia.",
+        "media": {
+          "type": "spotify",
+          "src": "https://open.spotify.com/embed/episode/3gCgHlOGJS9ZAlWDUHZhVa?utm_source=generator&theme=0",
+          "alt": "Podcast no Spotify"
+        },
+        "actions": []
+      },
+      {
+        "id": "course",
+        "tag": "Curso",
+        "name": "Curso Kotlin Multiplatform",
+        "description": "Aprenda a compartilhar código entre Android e iOS usando Kotlin Multiplatform. Um curso prático, direto ao ponto, feito para desenvolvedores que querem entrar no ecossistema KMP sem rodeios.",
+        "quote": "Este curso tem como foco principal o ecossistema KMP. Não é um curso introdutório de Kotlin como linguagem, nem aprofunda arquitetura moderna ou Android nativo. A proposta é ajudar desenvolvedores a entenderem como compartilhar código entre Android e iOS de forma prática e direta.",
+        "media": {
+          "type": "youTube",
+          "src": "https://www.youtube.com/embed/2_dYJr1s5Ak",
+          "alt": "Vídeo do curso Kotlin Multiplatform"
+        },
+        "actions": [
+          {
+            "label": "🎓 Quero conhecer o curso",
+            "url": "https://www.udemy.com/course/kotlin-multiplatform-domine-do-basico-ao-intermediario/",
+            "variant": "course"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "cta": "Fale conosco",
+    "copyright": "© 2025 Rodrigo Vianna Calixto de Oliveira. Todos os direitos reservados.",
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://youtube.com/@codandotv",
+        "icon": "youTube"
+      },
+      {
+        "label": "WhatsApp",
+        "url": "https://chat.whatsapp.com/BA3c4f1zJifCN9k1c4YaFj",
+        "icon": "whatsApp"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/rviannaoliveira/",
+        "icon": "linkedIn"
+      },
+      {
+        "label": "Medium",
+        "url": "https://medium.com/codandotv/all",
+        "icon": "medium"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/CodandoTV",
+        "icon": "gitHub"
+      }
+    ]
+  }
+}
